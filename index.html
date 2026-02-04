@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyberbullying Detector</title>
+    <link rel="stylesheet" href="/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <h1>Cyberbullying Detection</h1>
+        <form id="textForm">
+            <textarea id="textInput" placeholder="Enter a sentence..." required></textarea>
+            <button type="submit">Check</button>
+        </form>
+        <p id="result"></p>
+    </div>
+
+    <script>
+        document.getElementById("textForm").addEventListener("submit", function (event) {
+            event.preventDefault();
+            const text = document.getElementById("textInput").value;
+
+            fetch("/predict", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ text: text })
+            })
+                .then(response => response.json())
+                .then(data => {
+                    const resultElement = document.getElementById("result");
+                    resultElement.innerText = "Result: " + data.prediction;
+
+                    if (data.prediction.toLowerCase().includes("cyberbullying")) {
+                        resultElement.className = "cyberbullying";
+                    } else {
+                        resultElement.className = "not-cyberbullying";
+                    }
+                })
+                .catch(error => console.error("Error:", error));
+        });
+    </script>
+</body>
+
+</html>
