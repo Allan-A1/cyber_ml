@@ -68,7 +68,7 @@ A machine learning-powered web application that detects and classifies different
    - `model.pth` - The trained BERT model weights
    - `label_encoder.pkl` - Label encoder for class mapping
 
-   [Add your model download link here, e.g., Google Drive, Hugging Face, etc.]
+   
 
 ## 🎮 Usage
 
@@ -158,7 +158,7 @@ The model is trained on a cyberbullying tweets dataset with the following charac
 - **Total Samples**: ~47,692 tweets
 - **Classes**: 6 balanced classes
 - **Model**: BERT-base-uncased fine-tuned for sequence classification
-- **Test Accuracy**: [Add your accuracy here]
+- **Test Accuracy**: [92%]
 
 ## 🤝 Contributing
 
